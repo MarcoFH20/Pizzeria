@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111111" />
+  <title>Tu propia app</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <noscript>Necesita habilitar JavaScript para usar esta aplicación.</noscript>
+
+  <div class="container">
+    <header>
+      <div class="top-bar">
+        <button class="menu-icon" aria-label="Abrir menú">&#9776;</button>
+        <span class="title">Tu propia app</span>
+        <button class="cart-icon" aria-label="Ver carrito">&#128722;</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Promo -->
+      <div class="promo" role="banner" aria-label="Promoción Jueves 2x1">
+        <img src="https://hsafnymormhwvplykla.supabase.co/storage/v1/object/public/Pizzeria/img/Maspizza.png" alt="Promoción 2x1 en pizzas" />
+        <div class="promo-text">
+          <h2>Jueves 2x1 En Pizzas</h2>
+          <p>Aplican Pizzas de Especialidad</p>
+        </div>
+      </div>
+
+      <!-- Grid menú -->
+      <div class="grid-menu" role="navigation" aria-label="Categorías del menú">
+        <div class="menu-item" id="entradas" tabindex="0">
+          <img src="https://hsafnymormhwvplykla.supabase.co/storage/v1/object/public/Pizzeria/img/Menu.jpg" alt="Entradas" loading="lazy" />
+          <span>Entradas</span>
+        </div>
+        <div class="menu-item" id="pizzas-menu" tabindex="0">
+          <img src="https://hsafnymormhwvplykla.supabase.co/storage/v1/object/public/Pizzeria/img/pizza.jpg" alt="Pizzas" loading="lazy" />
+          <span>Pizzas</span>
+        </div>
+        <div class="menu-item" id="cocteleria" tabindex="0">
+          <img src="https://hsafnymormhwvplykla.supabase.co/storage/v1/object/public/Pizzeria/img/pizzaas.jpg" alt="Coctelería" loading="lazy" />
+          <span>Coctelería</span>
+        </div>
+        <div class="menu-item" id="cervezas" tabindex="0">
+          <img src="https://hsafnymormhwvplykla.supabase.co/storage/v1/object/public/Pizzeria/img/pizzaas.jpg" alt="Cervezas" loading="lazy" />
+          <span>Cervezas</span>
+        </div>
+      </div>
+
+      <!-- Sección Pizzas -->
+      <section class="pizzas-section" aria-labelledby="titulo-pizzas">
+        <h2 id="titulo-pizzas">Pizzas</h2>
+        <input type="text" id="buscador" placeholder="Buscar pizza..." aria-label="Buscar pizza" />
+        <div id="pizzas-list" class="pizzas-list" role="list">
+          <!-- Cards generadas por JS -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal detalle pizza -->
+  <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <button class="close" aria-label="Cerrar">&times;</button>
+      <h3 id="modal-title"></h3>
+      <img id="modal-img" src="" alt="Imagen de la pizza seleccionada"
+           style="width:100%;border-radius:10px;max-height:150px;object-fit:cover;margin-bottom:10px;" />
+      <p id="modal-price" style="font-weight:bold;"></p>
+      <ul id="modal-ingredients"></ul>
+    </div>
+  </div>
+
+  <!-- Supabase primero -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Lógica de la app -->
+  <script src="app.js"></script>
+</body>
+</html>
